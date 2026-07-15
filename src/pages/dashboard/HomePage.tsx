@@ -23,7 +23,7 @@ import {
   adminStats,
   adminUsers,
   uploadsPerMonth,
-} from "@/lib/admin-mocks";
+} from "@/mocks/admin-mocks";
 
 export default function DashboardOverviewPage() {
   const pct = Math.round(

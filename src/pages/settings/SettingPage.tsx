@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/Table";
-import { defaultRoleMatrix, rolePermissions } from "@/lib/admin-mocks";
+import { defaultRoleMatrix, rolePermissions } from "@/mocks/admin-mocks";
 
 export default function AdminSettingsPage() {
   const [matrix, setMatrix] = useState(defaultRoleMatrix);

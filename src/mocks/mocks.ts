@@ -1,18 +1,5 @@
-export type Document = {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  tags: string[];
-  fileUrl: string;
-  fileType: "pdf" | "doc" | "xlsx" | "ppt" | "img";
-  fileSize: string;
-  uploadedBy: string;
-  isPublic: boolean;
-  createdAt: string;
-  versionNumber: number;
-  bookmarked?: boolean;
-};
+import { Document } from "@/types/documents";
+import { Notification } from "@/types/notification";
 
 export const currentUser = {
   name: "Alex Morgan",
@@ -177,28 +164,84 @@ export const documents: Document[] = [
 ];
 
 export const activityFeed = [
-  { id: "a1", who: "You", action: "uploaded", target: "Budget Report.pdf", time: "2h ago" },
-  { id: "a2", who: "Priya Shah", action: "shared", target: "Engineering Roadmap", time: "5h ago" },
-  { id: "a3", who: "You", action: "bookmarked", target: "Brand Guidelines", time: "Yesterday" },
-  { id: "a4", who: "Jordan Lee", action: "added a new version to", target: "Brand Guidelines", time: "2d ago" },
-  { id: "a5", who: "You", action: "viewed", target: "Employee Handbook", time: "3d ago" },
+  {
+    id: "a1",
+    who: "You",
+    action: "uploaded",
+    target: "Budget Report.pdf",
+    time: "2h ago",
+  },
+  {
+    id: "a2",
+    who: "Priya Shah",
+    action: "shared",
+    target: "Engineering Roadmap",
+    time: "5h ago",
+  },
+  {
+    id: "a3",
+    who: "You",
+    action: "bookmarked",
+    target: "Brand Guidelines",
+    time: "Yesterday",
+  },
+  {
+    id: "a4",
+    who: "Jordan Lee",
+    action: "added a new version to",
+    target: "Brand Guidelines",
+    time: "2d ago",
+  },
+  {
+    id: "a5",
+    who: "You",
+    action: "viewed",
+    target: "Employee Handbook",
+    time: "3d ago",
+  },
 ];
 
-export type Notification = {
-  id: string;
-  type: "upload" | "view" | "category";
-  message: string;
-  time: string;
-  read: boolean;
-  href: string;
-};
-
 export const notifications: Notification[] = [
-  { id: "n1", type: "upload", message: "New document uploaded in Finance: Q4 Budget Report", time: "2h ago", read: false, href: "/documents/1" },
-  { id: "n2", type: "view", message: "Your document Engineering Roadmap 2026 was viewed via share link", time: "6h ago", read: false, href: "/documents/2" },
-  { id: "n3", type: "category", message: "Admin added you to Design category", time: "1d ago", read: false, href: "/categories" },
-  { id: "n4", type: "upload", message: "New document uploaded in HR: Employee Handbook", time: "2d ago", read: true, href: "/documents/4" },
-  { id: "n5", type: "view", message: "Your document Brand Guidelines was viewed via share link", time: "3d ago", read: true, href: "/documents/3" },
+  {
+    id: "n1",
+    type: "upload",
+    message: "New document uploaded in Finance: Q4 Budget Report",
+    time: "2h ago",
+    read: false,
+    href: "/documents/1",
+  },
+  {
+    id: "n2",
+    type: "view",
+    message: "Your document Engineering Roadmap 2026 was viewed via share link",
+    time: "6h ago",
+    read: false,
+    href: "/documents/2",
+  },
+  {
+    id: "n3",
+    type: "category",
+    message: "Admin added you to Design category",
+    time: "1d ago",
+    read: false,
+    href: "/categories",
+  },
+  {
+    id: "n4",
+    type: "upload",
+    message: "New document uploaded in HR: Employee Handbook",
+    time: "2d ago",
+    read: true,
+    href: "/documents/4",
+  },
+  {
+    id: "n5",
+    type: "view",
+    message: "Your document Brand Guidelines was viewed via share link",
+    time: "3d ago",
+    read: true,
+    href: "/documents/3",
+  },
 ];
 
 export const versionHistory = [

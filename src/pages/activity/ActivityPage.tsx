@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, Fragment } from "react";
 import { ChevronRight, Download } from "lucide-react";
 import { toast } from "sonner";
@@ -20,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/Table";
-import { adminActivity, adminUsers } from "@/lib/admin-mocks";
+import { adminActivity, adminUsers } from "@/mocks/admin-mocks";
 import {
   Pagination,
   PaginationContent,

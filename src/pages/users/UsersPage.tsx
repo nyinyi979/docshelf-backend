@@ -40,7 +40,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
-import { adminDocs, adminUsers, type AdminUser } from "@/lib/admin-mocks";
+import { adminDocs, adminUsers } from "@/mocks/admin-mocks";
 
 import {
   Pagination,
@@ -50,6 +50,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/Pagination";
+import { AdminUser } from "@/types/user";
 
 export default function UsersPage() {
   const [users, setUsers] = useState<AdminUser[]>(adminUsers);

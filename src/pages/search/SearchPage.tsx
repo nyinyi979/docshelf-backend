@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Search as SearchIcon, FileText } from "lucide-react";
 import { Input } from "@/components/ui/Input";
-import { documents } from "@/lib/mocks";
+import { documents } from "@/mocks/mocks";
 import {
   Pagination,
   PaginationContent,

@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
-import { categories, allTags } from "@/lib/mocks";
+import { categories, allTags } from "@/mocks/mocks";
 import { Badge } from "@/components/ui/Badge";
 import { toast } from "sonner";
 

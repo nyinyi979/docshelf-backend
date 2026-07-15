@@ -30,7 +30,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/Table";
-import { adminCategories, adminDocs, type AdminDoc } from "@/lib/admin-mocks";
+import { adminCategories, adminDocs } from "@/mocks/admin-mocks";
 import {
   Pagination,
   PaginationContent,
@@ -39,8 +39,9 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/Pagination";
+import { AdminDocuments } from "@/types/documents";
 
-const iconFor = (t: AdminDoc["fileType"]) => {
+const iconFor = (t: AdminDocuments["fileType"]) => {
   if (t === "xlsx") return FileSpreadsheet;
   if (t === "img") return FileImage;
   if (t === "doc") return FileType;

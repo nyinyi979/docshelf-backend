@@ -12,17 +12,18 @@ import {
 import "./index.css";
 import LayoutComponent from "./components/Layout";
 import AuthLayoutComponent from "./components/AuthLayout";
-import LoginPage from "./components/login/LoginPage";
-import RegisterPage from "./components/register/RegisterPage";
-import DashboardOverviewPage from "./components/dashboard/HomePage";
-import DocumentPage from "./components/documents/DocumentsPage";
-import SettingsPage from "./components/settings/SettingPage";
-import TagsPage from "./components/tags/TagsPage";
+import LoginPage from "./pages/login/LoginPage";
+import RegisterPage from "./pages/register/RegisterPage";
+import DashboardOverviewPage from "./pages/dashboard/HomePage";
+import DocumentPage from "./pages/documents/DocumentsPage";
+import DocumentDetailsPage from "./pages/document-details/DocumentDetailsPage";
+import SettingsPage from "./pages/settings/SettingPage";
+import TagsPage from "./pages/tags/TagsPage";
 import NotFoundComponent from "./components/NotFoundComponent";
-import CategoriesPage from "./components/categories/CategoriesPage";
-import ActivityPage from "./components/activity/ActivityPage";
-import SearchPage from "./components/search/SearchPage";
-import UsersPage from "./components/users/UsersPage";
+import CategoriesPage from "./pages/categories/CategoriesPage";
+import ActivityPage from "./pages/activity/ActivityPage";
+import SearchPage from "./pages/search/SearchPage";
+import UsersPage from "./pages/users/UsersPage";
 
 export const authItems = [
   {
@@ -115,6 +116,11 @@ export const documentsRoute = createRoute({
   getParentRoute: () => layoutRoute,
   component: DocumentPage,
 });
+export const documentDetailsRoute = createRoute({
+  path: "/documents/$id",
+  getParentRoute: () => layoutRoute,
+  component: DocumentDetailsPage,
+});
 export const settingsRoute = createRoute({
   path: "/settings",
   getParentRoute: () => layoutRoute,
@@ -152,6 +158,7 @@ const routeTree = rootRoute.addChildren([
   layoutRoute.addChildren([
     dashboardRoute,
     documentsRoute,
+    documentDetailsRoute,
     settingsRoute,
     tagsRoute,
     categoriesRoute,

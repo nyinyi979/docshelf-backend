@@ -22,7 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/Table";
-import { adminCategories, type AdminCategory } from "@/lib/admin-mocks";
+import { adminCategories } from "@/mocks/admin-mocks";
 import {
   Pagination,
   PaginationContent,
@@ -31,6 +31,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/Pagination";
+import { AdminCategory } from "@/types/category";
 
 const slugify = (s: string) =>
   s

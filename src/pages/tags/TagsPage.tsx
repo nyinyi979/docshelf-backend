@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/Table";
-import { adminTags, type AdminTag } from "@/lib/admin-mocks";
+import { adminTags } from "@/mocks/admin-mocks";
 import {
   Pagination,
   PaginationContent,
@@ -20,6 +20,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/Pagination";
+import { AdminTag } from "@/types/tag";
 
 const slugify = (s: string) =>
   s
