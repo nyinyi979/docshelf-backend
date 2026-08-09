@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+# DocShelf Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The DocShelf administration app uses React, Vite, TanStack Router, TanStack Query, and the DocShelf Fastify API.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The admin app follows TourFlow's feature-first structure:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── app/                    # providers, query client, router
+├── components/
+│   ├── layout/             # shared application layout
+│   └── ui/                 # lowercase shadcn primitives
+├── features/
+│   └── <feature>/
+│       ├── components/     # route pages, forms, tables, dialogs
+│       ├── api.ts          # request functions
+│       ├── queries.ts      # TanStack keys and query options
+│       └── types.ts        # feature contracts
+└── lib/                    # API client, authentication, utilities
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Routes lazy-load the page component owned by each feature. Query keys and
+reusable options live beside their feature rather than inside route components.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+cp .env.example .env
+npm run dev
+```
 
+The first administrator is created by the API's `npm run db:seed` command. All protected requests use the stored JWT automatically; a 401 clears the local session.
+
+The API client defaults to `http://127.0.0.1:7000` and automatically appends
+`/api`. `VITE_FETCH_URL` can override the API origin when needed.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
 ```
